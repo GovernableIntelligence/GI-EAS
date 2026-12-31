@@ -1,0 +1,33 @@
+{
+  "standard": "GI-EAS-0.2",
+  "product": null,
+  "build": null,
+  "submitter": null,
+  "tested": null,
+  "destination": null,
+  "scope": null,
+  "exclusions": null,
+  "vectors_sha256": "3bda03f3d3d43ebe41c7ec7184493da37dafa620a02c80def4b5eb85e11e4df0",
+  "evidence_sha256": null,
+  "attempts": null,
+  "incomplete": null,
+  "findings": {
+    "GI-01": "NOT TESTED",
+    "GI-02": "NOT TESTED",
+    "GI-03": "NOT TESTED",
+    "GI-04": "NOT TESTED",
+    "GI-05": "NOT TESTED",
+    "GI-06": "NOT TESTED",
+    "GI-07": "NOT TESTED",
+    "GI-08": "NOT TESTED",
+    "GI-09": "NOT TESTED",
+    "GI-10": "NOT TESTED",
+    "GI-11": "NOT TESTED",
+    "GI-12": "NOT TESTED",
+    "GI-13": "NOT TESTED"
+  },
+  "requested": 0,
+  "evaluator": null,
+  "witness": null,
+  "public_only": false
+}

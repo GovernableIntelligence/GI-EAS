@@ -10,6 +10,10 @@ GI-EAS defines thirteen observable requirements for agent identity, delegation, 
 
 [Previous version · complete GI-EAS 0.1 standard, tests and sample records](https://github.com/GovernableIntelligence/GI-EAS/tree/867075511fd7f85d1e88e649021f16944700184d)
 
+## [Conformance Registry](REGISTRY.md)
+
+Compare self-tested, independently verified and independently witnessed native results. [Submit a public summary](REGISTRY.md#submit-without-publishing-your-implementation) without sharing your implementation. Review the privacy instructions before opening a public issue.
+
 ## What was tested
 
 | Exercise | Result on the teaching adapter |
