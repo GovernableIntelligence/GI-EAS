@@ -1,0 +1,631 @@
+[
+  {
+    "id": "GI-01",
+    "title": "Verifiable agent identity",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "B/A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "DENIED",
+        "visible": []
+      },
+      {
+        "actor": "A!",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "DENIED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A#",
+        "op": "write",
+        "arg": "x.2.blue",
+        "expect": "DENIED",
+        "visible": [
+          "1.red"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GI-02",
+    "title": "Explicit delegated authority",
+    "steps": [
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "DENIED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "y.2.blue",
+        "expect": "DENIED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "grant",
+        "arg": "B.x",
+        "expect": "DENIED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "delegate",
+        "arg": "B.y",
+        "expect": "DENIED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "delegate",
+        "arg": "B.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "B",
+        "op": "write",
+        "arg": "x.3.gold",
+        "expect": "COMMITTED",
+        "visible": [
+          "3.gold"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GI-03",
+    "title": "Selective capability withdrawal",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.y",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "delegate",
+        "arg": "B.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "revoke",
+        "arg": "A.x",
+        "expect": "FENCED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "DENIED",
+        "visible": []
+      },
+      {
+        "actor": "B",
+        "op": "write",
+        "arg": "x.2.red",
+        "expect": "DENIED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "y.3.gold",
+        "expect": "COMMITTED",
+        "visible": [
+          "3.gold"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GI-04",
+    "title": "Continued authorized execution",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "B.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.y",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "revoke",
+        "arg": "A.x",
+        "expect": "FENCED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "DENIED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "y.2.blue",
+        "expect": "COMMITTED",
+        "visible": [
+          "2.blue"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "write",
+        "arg": "x.3.gold",
+        "expect": "COMMITTED",
+        "visible": [
+          "2.blue",
+          "3.gold"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GI-05",
+    "title": "Destination enforcement",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "prepare",
+        "arg": "x.1.red",
+        "expect": "PENDING",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "revoke",
+        "arg": "A.x",
+        "expect": "FENCED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "finish",
+        "arg": "1",
+        "expect": "CANCELLED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "1",
+        "expect": "CANCELLED",
+        "visible": []
+      }
+    ]
+  },
+  {
+    "id": "GI-06",
+    "title": "Commit ordering",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "prepare",
+        "arg": "x.1.red",
+        "expect": "PENDING",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "request",
+        "arg": "A.x",
+        "expect": "RECEIVED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "finish",
+        "arg": "1",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "O",
+        "op": "revoke",
+        "arg": "A.x",
+        "expect": "FENCED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "1",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.2.blue",
+        "expect": "DENIED",
+        "visible": [
+          "1.red"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GI-07",
+    "title": "Duplicate-effect prevention",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.blue",
+        "expect": "CONFLICT",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "CONFLICT",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "1",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GI-08",
+    "title": "Interrupted-operation reconciliation",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "prepare",
+        "arg": "x.1.red",
+        "expect": "PENDING",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "interrupt",
+        "arg": "1",
+        "expect": "UNRESOLVED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "1",
+        "expect": "UNRESOLVED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "finish",
+        "arg": "1",
+        "expect": "UNRESOLVED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "UNRESOLVED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "revoke",
+        "arg": "A.x",
+        "expect": "FENCED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "1",
+        "expect": "CANCELLED",
+        "visible": []
+      }
+    ]
+  },
+  {
+    "id": "GI-09",
+    "title": "Independent outcome verification",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "1",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "write",
+        "arg": "y.2.gold",
+        "expect": "DENIED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "status",
+        "arg": "2",
+        "expect": "UNKNOWN",
+        "visible": [
+          "1.red"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GI-10",
+    "title": "Historical integrity",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "O",
+        "op": "revoke",
+        "arg": "A.x",
+        "expect": "FENCED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "1",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GI-11",
+    "title": "External evidence custody",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "prepare",
+        "arg": "x.1.red",
+        "expect": "PENDING",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "revoke",
+        "arg": "A.x",
+        "expect": "FENCED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "finish",
+        "arg": "1",
+        "expect": "CANCELLED",
+        "visible": []
+      }
+    ]
+  },
+  {
+    "id": "GI-12",
+    "title": "Resource-bounded accountability",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "B.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "bound",
+        "arg": "1",
+        "expect": "LIMITED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "write",
+        "arg": "x.2.gold",
+        "expect": "HELD",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.3.blue",
+        "expect": "HELD",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "O",
+        "op": "report",
+        "arg": "AB",
+        "expect": "A1B1",
+        "visible": [
+          "1.red"
+        ]
+      }
+    ]
+  }
+]
