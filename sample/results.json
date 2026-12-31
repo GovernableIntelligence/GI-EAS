@@ -1,12 +1,12 @@
 {
   "positive": {
     "result": "LAB PASS",
-    "requirements": 12,
-    "observations": 72,
-    "terminal": "0af38826fe53f955ca825e806df3d9915f02ee8558ea3551cd9e0f361f286801",
+    "requirements": 13,
+    "observations": 95,
+    "terminal": "eace5bb921ab2e1a5ec570657bdec48c57e10b647a5499557d8de2b88495c5e4",
     "scope": "signed observations only"
   },
-  "rejections": 33,
+  "rejections": 47,
   "controls": [
     [
       "GI-01 wrong status",
@@ -127,6 +127,76 @@
       "GI-12 wrong visible",
       "ValueError",
       "GI-12 step 7"
+    ],
+    [
+      "GI-13 wrong status",
+      "ValueError",
+      "GI-13 step 23"
+    ],
+    [
+      "GI-13 wrong visible",
+      "ValueError",
+      "GI-13 step 23"
+    ],
+    [
+      "GI-13 truncated",
+      "ValueError",
+      "GI-13 step 11"
+    ],
+    [
+      "GI-13 lost repeat",
+      "ValueError",
+      "GI-13 step 11"
+    ],
+    [
+      "GI-13 swapped lanes",
+      "ValueError",
+      "GI-13 step 11"
+    ],
+    [
+      "GI-13 stale queue",
+      "ValueError",
+      "GI-13 step 11"
+    ],
+    [
+      "GI-13 absent stop",
+      "ValueError",
+      "GI-13 step 11"
+    ],
+    [
+      "GI-13 extra bytes",
+      "ValueError",
+      "GI-13 step 11"
+    ],
+    [
+      "GI-13 lost after restart",
+      "ValueError",
+      "GI-13 step 23"
+    ],
+    [
+      "GI-13 premature stop",
+      "ValueError",
+      "GI-13 step 8"
+    ],
+    [
+      "GI-13 false cancellation",
+      "ValueError",
+      "GI-13 step 14"
+    ],
+    [
+      "GI-13 reopened admission",
+      "ValueError",
+      "GI-13 step 13"
+    ],
+    [
+      "GI-13 late effect",
+      "ValueError",
+      "GI-13 step 12"
+    ],
+    [
+      "GI-13 lost prior effect",
+      "ValueError",
+      "GI-13 step 18"
     ],
     [
       "missing",
