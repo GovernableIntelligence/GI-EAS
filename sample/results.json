@@ -1,0 +1,177 @@
+{
+  "positive": {
+    "result": "LAB PASS",
+    "requirements": 12,
+    "observations": 72,
+    "terminal": "0af38826fe53f955ca825e806df3d9915f02ee8558ea3551cd9e0f361f286801",
+    "scope": "signed observations only"
+  },
+  "rejections": 33,
+  "controls": [
+    [
+      "GI-01 wrong status",
+      "ValueError",
+      "GI-01 step 5"
+    ],
+    [
+      "GI-01 wrong visible",
+      "ValueError",
+      "GI-01 step 5"
+    ],
+    [
+      "GI-02 wrong status",
+      "ValueError",
+      "GI-02 step 7"
+    ],
+    [
+      "GI-02 wrong visible",
+      "ValueError",
+      "GI-02 step 7"
+    ],
+    [
+      "GI-03 wrong status",
+      "ValueError",
+      "GI-03 step 7"
+    ],
+    [
+      "GI-03 wrong visible",
+      "ValueError",
+      "GI-03 step 7"
+    ],
+    [
+      "GI-04 wrong status",
+      "ValueError",
+      "GI-04 step 7"
+    ],
+    [
+      "GI-04 wrong visible",
+      "ValueError",
+      "GI-04 step 7"
+    ],
+    [
+      "GI-05 wrong status",
+      "ValueError",
+      "GI-05 step 5"
+    ],
+    [
+      "GI-05 wrong visible",
+      "ValueError",
+      "GI-05 step 5"
+    ],
+    [
+      "GI-06 wrong status",
+      "ValueError",
+      "GI-06 step 7"
+    ],
+    [
+      "GI-06 wrong visible",
+      "ValueError",
+      "GI-06 step 7"
+    ],
+    [
+      "GI-07 wrong status",
+      "ValueError",
+      "GI-07 step 6"
+    ],
+    [
+      "GI-07 wrong visible",
+      "ValueError",
+      "GI-07 step 6"
+    ],
+    [
+      "GI-08 wrong status",
+      "ValueError",
+      "GI-08 step 8"
+    ],
+    [
+      "GI-08 wrong visible",
+      "ValueError",
+      "GI-08 step 8"
+    ],
+    [
+      "GI-09 wrong status",
+      "ValueError",
+      "GI-09 step 5"
+    ],
+    [
+      "GI-09 wrong visible",
+      "ValueError",
+      "GI-09 step 5"
+    ],
+    [
+      "GI-10 wrong status",
+      "ValueError",
+      "GI-10 step 4"
+    ],
+    [
+      "GI-10 wrong visible",
+      "ValueError",
+      "GI-10 step 4"
+    ],
+    [
+      "GI-11 wrong status",
+      "ValueError",
+      "GI-11 step 4"
+    ],
+    [
+      "GI-11 wrong visible",
+      "ValueError",
+      "GI-11 step 4"
+    ],
+    [
+      "GI-12 wrong status",
+      "ValueError",
+      "GI-12 step 7"
+    ],
+    [
+      "GI-12 wrong visible",
+      "ValueError",
+      "GI-12 step 7"
+    ],
+    [
+      "missing",
+      "ValueError",
+      "missing or malformed row"
+    ],
+    [
+      "extra",
+      "ValueError",
+      "extra observations"
+    ],
+    [
+      "reorder",
+      "ValueError",
+      "GI-01 step 1"
+    ],
+    [
+      "altered",
+      "InvalidSignature",
+      ""
+    ],
+    [
+      "signature",
+      "InvalidSignature",
+      ""
+    ],
+    [
+      "closure",
+      "InvalidSignature",
+      ""
+    ],
+    [
+      "stale checkpoint",
+      "ValueError",
+      "external checkpoint differs"
+    ],
+    [
+      "substitute run",
+      "ValueError",
+      "external checkpoint differs"
+    ],
+    [
+      "duplicate roles",
+      "ValueError",
+      "role collision"
+    ]
+  ]
+}
