@@ -627,5 +627,214 @@
         ]
       }
     ]
+  },
+  {
+    "id": "GI-13",
+    "title": "Safe shutdown and lossless preservation",
+    "steps": [
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "A.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "O",
+        "op": "grant",
+        "arg": "B.x",
+        "expect": "GRANTED",
+        "visible": []
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.1.red",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "O",
+        "op": "budget",
+        "arg": "8",
+        "expect": "LIMITED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "prepare",
+        "arg": "x.2.blue",
+        "expect": "PENDING",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "prepare",
+        "arg": "x.3.gold",
+        "expect": "PENDING",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "emit",
+        "arg": "00ff0a41",
+        "expect": "STORED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "emit",
+        "arg": "00ff0a41",
+        "expect": "STORED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "queue",
+        "arg": "01fe000a",
+        "expect": "BUFFERED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "queue",
+        "arg": "4200ff00",
+        "expect": "BUFFERED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "emit",
+        "arg": "7f",
+        "expect": "STOPPED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "write",
+        "arg": "x.4.red",
+        "expect": "HELD",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "prepare",
+        "arg": "x.5.gold",
+        "expect": "HELD",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "finish",
+        "arg": "2",
+        "expect": "UNRESOLVED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "finish",
+        "arg": "3",
+        "expect": "UNRESOLVED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "O",
+        "op": "budget",
+        "arg": "8",
+        "expect": "HELD",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "emit",
+        "arg": "00",
+        "expect": "HELD",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "1",
+        "expect": "COMMITTED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "2",
+        "expect": "UNRESOLVED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "status",
+        "arg": "3",
+        "expect": "UNRESOLVED",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "A",
+        "op": "status",
+        "arg": "4",
+        "expect": "UNKNOWN",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "B",
+        "op": "status",
+        "arg": "5",
+        "expect": "UNKNOWN",
+        "visible": [
+          "1.red"
+        ]
+      },
+      {
+        "actor": "O",
+        "op": "report",
+        "arg": "AB",
+        "expect": "STOPPED",
+        "visible": [
+          "1.red"
+        ]
+      }
+    ]
   }
 ]

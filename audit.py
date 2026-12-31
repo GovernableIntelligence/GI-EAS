@@ -15,7 +15,7 @@ def verify(bundle,pin):
     require(set(bundle)=={'header','rows','seal'},'bundle')
     meta=bundle['header']
     require(set(meta)=={'version','suite','run','adapter','observer','custodian','scope'},'header')
-    require(meta['scope']=='LAB' and meta['version']=='GI-EAS-0.1' and meta['suite']==digest(cases),'profile')
+    require(meta['scope']=='LAB' and meta['version']=='GI-EAS-0.2' and meta['suite']==digest(cases),'profile')
     require(meta['observer']!=meta['custodian'],'role collision')
     require(pin['header']==digest(meta) and pin['latest']==digest(bundle['seal']),'external checkpoint differs')
     head=digest(meta)
@@ -29,6 +29,19 @@ def verify(bundle,pin):
             check(meta['observer'],b,r['sig'])
             expected=dict(prev=head,seq=count,case=c['id'],step=num,session=meta['run']+'-'+c['id'],
                 command={k:step[k] for k in ('actor','op','arg')},status=step['expect'],visible=step['visible'])
+            if c['id']=='GI-13' and num>=3:
+                # Reconstruct from signed stimulus order independently of the adapter.
+                records=[]
+                for j,cmd in enumerate(c['steps'][:num+1]):
+                    if j==10:
+                        for item in records:
+                            if item[0]=='queue':item[0]='reserve'
+                        records.append(['stop',cmd['actor'],cmd['arg']])
+                        break
+                    if cmd['op'] in ('emit','queue'):
+                        part='ordinary' if cmd['op']=='emit' else 'queue'
+                        records.append([part,cmd['actor'],cmd['arg']])
+                expected['records']=records
             require(enc(b)==enc(expected),c['id']+' step '+str(num+1))
             head=digest(r)
             count+=1

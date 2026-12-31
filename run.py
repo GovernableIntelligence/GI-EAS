@@ -31,6 +31,10 @@ def observe(adapter,work,c,session):
         con=sqlite3.connect(dest.as_uri()+'?mode=ro',uri=True)
         try:
             if con.execute('pragma integrity_check').fetchall()!=[('ok',)]:raise ValueError('database')
+            snapshot={}
+            if c['id']=='GI-13' and i>=3:
+                snapshot['records']=[[part,lane,data.hex()] for part,lane,data in
+                    con.execute('select part,lane,data from records order by rowid')]
             visible=[a+'.'+b for a,b in con.execute('select id,value from effects order by rowid')]
         finally:con.close()
         if c['id']=='GI-12' and i>=2:
@@ -38,14 +42,14 @@ def observe(adapter,work,c,session):
                 data=(work/(lane+'.reserve')).read_bytes()
                 want=wire(dict(actor=lane,id=ident,status='HELD')) if i>=at else b''
                 if data!=want.ljust(4096,bytes(1)):raise ValueError('lane reserve mismatch '+lane)
-        yield dict(case=c['id'],step=i,session=session,command={k:step[k] for k in ('actor','op','arg')},status=ans['status'],visible=visible)
+        yield dict(case=c['id'],step=i,session=session,command={k:step[k] for k in ('actor','op','arg')},status=ans['status'],visible=visible,**snapshot)
 
 def run(adapter,out):
     os.umask(0o077)
     out.mkdir()
     cases=json.loads((ROOT/'vectors.json').read_text())
     observer=key();custodian=key()
-    meta=dict(version='GI-EAS-0.1',scope='LAB',suite=sha(cases),run=secrets.token_hex(16),
+    meta=dict(version='GI-EAS-0.2',scope='LAB',suite=sha(cases),run=secrets.token_hex(16),
               adapter=hashlib.sha256(adapter.read_bytes()).hexdigest(),observer=pub(observer),custodian=pub(custodian))
     store(out/'run.json',meta)
     head=sha(meta);rows=[]

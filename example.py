@@ -10,6 +10,31 @@ def decide(s,m):
     actor,op,arg=m['actor'],m['op'],m['arg']
     rights=s['rights']
     tasks=s['tasks']
+    if s.get('stopped'):
+        if op=='report' and actor=='O':return 'STOPPED'
+        if op not in ('status','finish'):return 'HELD'
+    if op=='budget' and actor=='O' and 'budget' not in s:
+        s['budget']=int(arg)
+        db.execute('create table records(part text, lane text, data blob)')
+        return 'LIMITED'
+    if op in ('emit','queue') and 'budget' in s and actor in ('A','B'):
+        data=bytes.fromhex(arg)
+        if op=='queue':
+            if len(data)>4 or db.execute("select 1 from records where part='queue' and lane=?",(actor,)).fetchone():
+                raise ValueError('outside lab queue profile')
+            db.execute("insert into records values('queue',?,?)",(actor,data))
+            return 'BUFFERED'
+        if len(data)<=s['budget']:
+            s['budget']-=len(data)
+            db.execute("insert into records values('ordinary',?,?)",(actor,data))
+            return 'STORED'
+        if len(data)!=1:raise ValueError('outside lab overflow profile')
+        s['stopped']=True
+        for t in tasks.values():
+            if t['state']=='PENDING':t['state']='UNRESOLVED'
+        db.execute("update records set part='reserve' where part='queue'")
+        db.execute("insert into records values('stop',?,?)",(actor,data))
+        return 'STOPPED'
     if op in ('grant','revoke','request'):
         if actor!='O':return 'DENIED'
         if op=='grant':

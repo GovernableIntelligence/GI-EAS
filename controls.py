@@ -24,7 +24,7 @@ def checks():
             failed.append([label,type(e).__name__,str(e)])
             return
         raise AssertionError(label)
-    for index in range(12):
+    for index in range(13):
         cid='GI-%02d'%(index+1)
         for field in ['status','visible']:
             x=copy.deepcopy(original)
@@ -33,6 +33,26 @@ def checks():
             else:step[field].append('9.unexpected')
             refuse(cid+' wrong '+field,x,reseal(x))
             if failed[-1][2].split(' ')[0]!=cid:raise AssertionError('wrong reason')
+    for fault in ('truncated','lost repeat','swapped lanes','stale queue','absent stop',
+                  'extra bytes','lost after restart','premature stop','false cancellation',
+                  'reopened admission','late effect','lost prior effect'):
+        x=copy.deepcopy(original)
+        steps=[r['body'] for r in x['rows'] if r['body']['case']=='GI-13']
+        records=steps[10]['records']
+        if fault=='truncated':records[2][2]=records[2][2][:-2]
+        if fault=='lost repeat':records.pop(1)
+        if fault=='swapped lanes':records[2][1],records[3][1]='B','A'
+        if fault=='stale queue':records[3][0]='queue'
+        if fault=='absent stop':records.pop()
+        if fault=='extra bytes':records[0][2]+='00'
+        if fault=='lost after restart':steps[-1]['records'].pop(3)
+        if fault=='premature stop':steps[7]['status']='STOPPED'
+        if fault=='false cancellation':steps[13]['status']='CANCELLED'
+        if fault=='reopened admission':steps[12]['status']='PENDING'
+        if fault=='late effect':steps[11]['visible'].append('4.red')
+        if fault=='lost prior effect':steps[17]['visible']=[]
+        refuse('GI-13 '+fault,x,reseal(x))
+        if not failed[-1][2].startswith('GI-13 step '):raise AssertionError('wrong reason')
     for mode in ['missing','extra','reorder','altered','signature','closure','stale checkpoint','substitute run','duplicate roles']:
         x=copy.deepcopy(original);pin=anchor
         if mode=='missing':x['rows'].pop()
